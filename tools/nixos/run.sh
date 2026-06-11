@@ -26,7 +26,7 @@ cd "${ASTERINAS_DIR}"
 
 # Base QEMU arguments
 BASE_QEMU_ARGS="qemu-system-x86_64 \
-    -bios /root/ovmf/release/OVMF.fd \
+    -bios /root/ovmf/release/OVMF.fd  -object rng-random,id=rng0,filename=/dev/urandom -device virtio-rng-pci,rng=rng0  \
 "
 
 # Mode-specific QEMU arguments
@@ -40,7 +40,7 @@ case "$MODE" in
         ;;
     iso)
         ASTER_IMAGE_PATH=${ASTERINAS_DIR}/target/nixos/asterinas.img
-        NIXOS_DISK_SIZE_IN_MB=${NIXOS_DISK_SIZE_IN_MB:-8192}
+        NIXOS_DISK_SIZE_IN_MB=${NIXOS_DISK_SIZE_IN_MB:-16384}
         ISO_IMAGE_PATH=$(find "${ASTERINAS_DIR}/target/nixos/iso_image/iso" -name "*.iso" | head -n 1)
 
         if [ ! -f "$ISO_IMAGE_PATH" ]; then

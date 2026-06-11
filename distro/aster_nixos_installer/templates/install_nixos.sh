@@ -133,6 +133,7 @@ cp -r @aster-etc-nixos@/overlays ${BUILD_DIR}/etc/nixos
 
 export PATH=${PATH}:/run/current-system/sw/bin
 nixos-install --root ${BUILD_DIR} --no-root-passwd \
+    --option experimental-features "nix-command flakes" \
     --option extra-substituters "@aster-substituters@" \
     --option extra-trusted-public-keys "@aster-trusted-public-keys@"
 
